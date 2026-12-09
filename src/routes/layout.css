@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
@@ -41,22 +42,22 @@
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
+  --background: oklch(24.3% 0.017 285.1);
+  --foreground: oklch(87.6% 0.039 99.1);
+  --card: oklch(20.3% 0.014 285.1);
+  --card-foreground: oklch(80.3% 0.061 99.2);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
+  --primary: oklch(24.3% 0.017 285.1);
+  --primary-foreground: oklch(87.6% 0.039 99.1);
+  --secondary: oklch(87.6% 0.039 99.1);
+  --secondary-foreground: oklch(24.3% 0.017 285.1);
+  --muted: oklch(20.3% 0.014 285.1);
+  --muted-foreground: oklch(54.7% 0.012 101);
+  --accent: oklch(78.3% 0.158 61.7);
+  --accent-foreground: oklch(80.3% 0.061 99.2);
+  --destructive: oklch(55.9% 0.167 23.1);
+  --border: oklch(29.1% 0.024 284.8);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
   --chart-1: oklch(0.87 0 0);
@@ -76,6 +77,7 @@
 
 @theme inline {
   --font-mono: "JetBrains Mono Variable", monospace;
+  --font-sedgwick-ave-display: "Sedgwick Ave Display", cursive;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -114,6 +116,12 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-sumi-ink-2: oklch(29.1% 0.024 284.8);
+  --color-winter-blue: oklch(27.2% 0.03 284.3);
+  --color-autumn-red: oklch(55.9% 0.167 23.1);
+  --color-samurai-red: oklch(59.8% 0.227 27.6);
+  --color-crystal-blue: oklch(69.4% 0.095 263.7);
 }
 
 @layer base {

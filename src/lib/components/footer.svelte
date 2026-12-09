@@ -4,23 +4,24 @@
 
 </script>
 
-<footer class="h-24 border-t text-xs p-4 flex items-start justify-between">
-  <div class="flex h-full flex-col items-start justify-between">
-    <div>
-      <h3 class="text-base font-bold">avoidfome</h3>
-      <p>hahah.</p>
-    </div>
-    <div class="flex gap-2">
-      <Button class="contents text-secondary" variant="link">
-        <a href="/">discord</a>
-      </Button>
-      <Button class="contents text-secondary" variant="link">
-        <a href="/">email</a>
-      </Button>
-    </div>
+<footer class="h-24 border-t text-xs text-muted-foreground px-4 py-2 flex items-center justify-between">
+  <div class="flex-1">
+    <h3 class="text-base text-accent font-bold">avoidofme</h3>
+    <p>@ 1337. lorem ipsum dolor sit amet.</p>
+    <p>lorem lorem ipsum ipsum dolor dolor sit sit amet amet..</p>
   </div>
-  <Button class="self-end" variant="link" onclick={(e) => handleHashLink(e, "0", 0)}>
-    go up
-  </Button>
+  <div class="flex gap-4">
+    <Button class="contents" variant="ghost">
+      <a href="/">discord</a>
+    </Button>
+    <Button class="contents" variant="ghost">
+      <a href="/">email</a>
+    </Button>
+  </div>
+  <div class="flex-1 self-end flex justify-end">
+    <Button variant="outline" onclick={(e) => handleHashLink(e, "0", 0)}>
+      go up
+    </Button>
+  </div>
 
 </footer>
