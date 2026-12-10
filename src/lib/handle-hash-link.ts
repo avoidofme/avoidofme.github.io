@@ -1,6 +1,10 @@
 import gsap from "gsap";
 
-export const handleHashLink = (e: MouseEvent, to: string, offsetY = 80) => {
+export const handleHashLink = (
+  e: MouseEvent,
+  to: string,
+  { duration = 1, offsetY = 80 }: { duration?: number; offsetY?: number } = {},
+) => {
   e.preventDefault();
 
   gsap.context(() => {
@@ -9,7 +13,7 @@ export const handleHashLink = (e: MouseEvent, to: string, offsetY = 80) => {
         y: to,
         offsetY: offsetY,
       },
-      duration: 1,
+      duration: duration,
       ease: "power2.inOut",
     });
   });

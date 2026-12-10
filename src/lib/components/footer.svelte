@@ -19,7 +19,7 @@
     </Button>
   </div>
   <div class="flex-1 self-end flex justify-end">
-    <Button variant="outline" onclick={(e) => handleHashLink(e, "0", 0)}>
+    <Button variant="outline" onclick={(e) => handleHashLink(e, "0", {duration: 5, offsetY: 0})}>
       go up
     </Button>
   </div>
