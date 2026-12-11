@@ -4,18 +4,18 @@
 
 </script>
 
-<footer class="h-24 border-t text-xs text-muted-foreground px-4 py-2 flex items-center justify-between">
+<footer class="h-24 bg-card text-xs text-card-foreground px-4 py-2 flex items-center justify-between">
   <div class="flex-1">
     <h3 class="text-base text-accent font-bold">avoidofme</h3>
-    <p>@ 1337. lorem ipsum dolor sit amet.</p>
-    <p>lorem lorem ipsum ipsum dolor dolor sit sit amet amet..</p>
+    <p>this is footer.</p>
+    <p>who knows, god knows.</p>
   </div>
-  <div class="flex gap-4">
+  <div class="flex gap-4 text-muted-foreground">
     <Button class="contents" variant="ghost">
-      <a href="/">discord</a>
+      <a href="https://discord.com/users/770495490860908596">discord</a>
     </Button>
     <Button class="contents" variant="ghost">
-      <a href="/">email</a>
+      <a href="mailto:avom.valtz@gmail.com">email</a>
     </Button>
   </div>
   <div class="flex-1 self-end flex justify-end">

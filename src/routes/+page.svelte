@@ -25,6 +25,7 @@
         scrollTrigger: {
           trigger: "#more",
           start: "top top",
+          end: "+=2500",
           pin: true,
           scrub: true,
         }
@@ -41,24 +42,24 @@
       .from("#i", {
           y: "50svh", opacity: 0,
         }, "enter")
+        .to(".content", {
+          opacity: 1
+        }, "enter+=0.3")
 
       .add("exit")
 
       .to("#who", {
           y: "100svh", opacity: 0, yPercent: -10
-        }, "exit+=0.1")
+        }, "exit+=0.5")
       .to("#am", {
           y: "100svh", opacity: 0, yPercent: -20
 
-        }, "exit+=0.1")
+        }, "exit+=0.5")
+
       .to("#i", {
           rotate: 90,
           scale: 120,
-          color: "#16161D"
         }, "<")
-      .to(".content", {
-          opacity: 1
-        })
     }, "#home")
 
     return () => {
@@ -67,7 +68,7 @@
   })
 </script>
 
-<div id="home" class="max-w-screen w-360 mx-auto overflow-x-hidden border">
+<div id="home" class="max-w-screen w-360 mx-auto overflow-x-hidden">
   <!-- Hero -->
   <div use:heroAnimation class="min-h-[calc(100svh-3rem)] flex flex-col items-center justify-center">
     <div class="absolute bg-winter-blue rounded-lg rotate-45 top-1/2 left-1/2 -translate-1/2 size-128"></div>
@@ -89,26 +90,26 @@
   </div>
 
   <!-- More -->
-  <div id="more">
-    <div class="min-h-svh relative overflow-hidden">
+  <!--div id="more">
+    <div class="min-h-svh bg-card relative overflow-hidden"-->
       <!-- Who Am I Animation -->
-      <div id="who" class="absolute border grid inset-0 place-items-center">
-        <p class="text-3xl relative -left-12 -top-8">Who</p>
+      <!--div id="who" class="absolute grid inset-0 place-items-center">
+        <p class="text-3xl text-background relative -left-12 -top-8">Who</p>
       </div>
       <div id="am" class="absolute grid inset-0 place-items-center">
-        <p class="text-5xl font-bold relative left-12 -top-4">Am</p>
+        <p class="text-5xl text-background font-bold relative left-12 -top-4">Am</p>
       </div>
       <div id="i" class="absolute grid inset-0 place-items-center">
-        <p class="text-7xl font-bold">I</p>
-      </div>
+        <p class="text-7xl text-background font-bold">I</p>
+      </div-->
       <!-- More Content -->
-      <div class="relative content border opacity-0">
-        <div class="min-h-svh flex flex-col p-4">
-          <p>I am Lorem Ipsum Dolor Sit Amet.</p>
+      <!--div class="min-h-svh relative content opacity-0">
+        <div class="w-full p-4">
+          <p class="text-card">lorem ipsum idk what to fill.</p>
         </div>
       </div>
     </div>
-  </div>
+  </div-->
 
   <!-- End -->
   <div class="min-h-[calc(100svh-6rem)] flex flex-col p-4 space-y-2 text-center">
