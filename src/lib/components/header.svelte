@@ -1,8 +1,11 @@
-<header>
-  <nav class="h-12 border-b font-bold flex items-center justify-between px-4 py-2">
-    <a class="text-accent" href="/">avoidofme</a>
-    <div>
-    <a href="/">blog</a>
-    </div>
-  </nav>
+<script>
+    import Button from "./ui/button/button.svelte";
+
+</script>
+<header class="h-12 bg-card text-card-foreground border-b p-4 flex items-center justify-between">
+  <Button class="h-8 w-6 bg-accent mask-[url('/logo.svg')] mask-contain mask-no-repeat mask-center" href="/"></Button>
+  <div class="flex gap-2">
+    <Button variant="ghost" href="/blog">Blog</Button>
+    <Button variant="ghost" href="/gallery">Gallery</Button>
+  </div>
 </header>

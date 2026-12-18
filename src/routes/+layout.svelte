@@ -43,6 +43,8 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<Header />
-{@render children()}
-<Footer />
+<div class="min-h-svh flex flex-col">
+  <Header />
+  {@render children()}
+  <Footer />
+</div>
