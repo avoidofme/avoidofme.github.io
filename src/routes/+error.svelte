@@ -1,18 +1,17 @@
-<script lang="ts">
-  import { page } from "$app/state";
-  import { cubicOut } from "svelte/easing";
-  import { fade } from "svelte/transition";
+<script>
+	import Container from '#lib/components/container.svelte';
+  import Button from '#lib/components/ui/button/button.svelte';
+  import HouseIcon from "@lucide/svelte/icons/house";
+  import { page } from '$app/state';
 </script>
 
-<div
-  in:fade={{
-    duration: 600,
-    easing: cubicOut,
-  }}
-  class="flex-1 flex p-4 items-center justify-center"
->
-  <div class="bg-brand-bg">
-    <img src="https://http.cat/{page.status}" alt="status" class="w-xl" />
-    <p class="py-2 px-4">{page.error?.message}</p>
-  </div>
-</div>
+<Container className="flex-1 flex flex-col items-center justify-center gap-4">
+	<h1 class="text-8xl font-bold tracking-tight leading-12">{page.status}</h1>
+	<p class="text-2xl font-bold tracking-tight">{page.error?.message || 'Something went wrong'}</p>
+
+	{#if page.status === 404}
+		<p>It seems you are lost.</p>
+	{/if}
+
+	<Button href="/">Go back home <HouseIcon size={16} stroke-width={2.5} /> </Button>
+</Container>

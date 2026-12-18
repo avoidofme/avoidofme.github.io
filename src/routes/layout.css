@@ -1,123 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
-@import "@fontsource-variable/noto-sans";
-@import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --kanagawa-fg: #dcd7ba;
-  --kanagawa-bg: #1f1f28;
-  --kanagawa-sel-fg: #c8c093;
-  --kanagawa-sel-bg: #2d4f67;
-  --kanagawa-cursor: #c8c093;
-  --kanagawa-url_color: #72a7bc;
-  --kanagawa-active_tab_fg: #c8c093;
-  --kanagawa-active_tab_bg: #1f1f28;
-  --kanagawa-inactive_tab_fg: #727169;
-  --kanagawa-inactive_tab_bg: #1f1f28;
-
-  --kanagawa-black: #16161d;
-  --kanagawa-red: #c34043;
-  --kanagawa-green: #76946a;
-  --kanagawa-yellow: #c0a36e;
-  --kanagawa-blue: #7e9cd8;
-  --kanagawa-magenta: #957fb8;
-  --kanagawa-cyan: #6a9589;
-  --kanagawa-white: #c8c093;
-
-  --kanagawa-black-light: #727169;
-  --kanagawa-red-light: #e82424;
-  --kanagawa-green-light: #98bb6c;
-  --kanagawa-yellow-light: #e6c384;
-  --kanagawa-blue-light: #7fb4ca;
-  --kanagawa-magenta-light: #938aa9;
-  --kanagawa-cyan-light: #7aa89f;
-  --kanagawa--white-light: #dcd7ba;
-
-  --brand-bg: var(--kanagawa-bg);
-  --brand-fg: var(--kanagawa-fg);
-  --brand-base: var(--kanagawa-black);
-  --brand-border: var(--kanagawa-sel-bg);
-  --brand-primary: var(--kanagawa-blue);
-  --brand-secondary: var(--kanagawa-yellow);
-  --brand-inactive: var(--color-kanagawa-inactive_tab_fg);
-
-  --background: var(--kanagawa-bg);
-  --foreground: var(--kanagawa-fg);
-  --card: var(--kanagawa-black);
-  --card-foreground: var(--kanagawa-black-light);
-  --popover: var(--kanagawa-black);
-  --popover-foreground: var(--kanagawa-black-light);
-  --primary: var(--kanagawa-bg);
-  --primary-foreground: var(--kanagawa-fg);
-  --secondary: var(--kanagawa-sel-bg);
-  --secondary-foreground: var(--kanagawa-sel-fg);
-  --muted: var(--kanagawa-inactive_tab_bg);
-  --muted-foreground: var(--kanagawa-inactive_tab_fg);
-  --accent: var(--kanagawa-sel-fg);
-  --accent-foreground: var(--kanagawa-yellow);
-  --destructive: var(--kanagawa-red);
-  --border: var(--kanagawa-black-light);
-  --input: var(--kanagawa-green);
-  --ring: var(--kanagawa-black-light);
-  --chart-1: var(--kanagawa-blue-light);
-  --chart-2: var(--kanagawa-blue);
-  --chart-3: var(--kanagawa-sel-bg);
-  --chart-4: var(--kanagawa-bg);
-  --chart-5: var(--kanagawa-black);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: var(--kanagawa-bg);
-  --sidebar-foreground: var(--kanagawa-fg);
-  --sidebar-primary: var(--kanagawa-sel-bg);
-  --sidebar-primary-foreground: var(--kanagawa-sel-fg);
-  --sidebar-accent: var(--kanagawa-sel-fg);
-  --sidebar-accent-foreground: var(--kanagawa-yellow);
-  --sidebar-border: var(--kanagawa-sel-bg);
-  --sidebar-ring: var(--kanagawa-black-light);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.2433 0.017 285.06);
+  --foreground: oklch(0.8755 0.0391 99.09);
+  --card: oklch(0.2035 0.0139 285.1);
+  --card-foreground: oklch(0.8031 0.0608 99.15);
+  --popover: oklch(0.3143 0.0467 257.43);
+  --popover-foreground: oklch(0.8755 0.0391 99.09);
+  --primary: oklch(0.2433 0.017 285.06);
+  --primary-foreground: oklch(0.8755 0.0391 99.09);
+  --secondary: oklch(0.2035 0.0139 285.1);
+  --secondary-foreground: oklch(0.8031 0.0608 99.15);
+  --muted: oklch(0.547 0.0122 100.99);
+  --muted-foreground: oklch(0.4558 0.0405 284.68);
+  --accent: oklch(0.7827 0.1579 61.68);
+  --accent-foreground: oklch(0.2035 0.0139 285.1);
+  --destructive: oklch(0.5594 0.167 23.09);
+  --border: oklch(0.4558 0.0405 284.68);
+  --input: oklch(0.6322 0.0698 136.92);
+  --ring: oklch(0.7594 0.1073 70.87);
+  /* unchanged i think */
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @theme inline {
-  --color-kanagawa-fg: var(--kanagawa-fg);
-  --color-kanagawa-bg: var(--kanagawa-bg);
-  --color-kanagawa-sel-fg: var(--kanagawa-sel-fg);
-  --color-kanagawa-sel-bg: var(--kanagawa-sel-bg);
-  --color-kanagawa-cursor: var(--kanagawa-cursor);
-  --color-kanagawa-url_color: var(--kanagawa-url_color);
-  --color-kanagawa-active_tab_fg: var(--kanagawa-active_tab_fg);
-  --color-kanagawa-active_tab_bg: var(--kanagawa-active_tab_bg);
-  --color-kanagawa-inactive_tab_fg: var(--kanagawa-inactive_tab_fg);
-  --color-kanagawa-inactive_tab_bg: var(--kanagawa-inactive_tab_bg);
-
-  --color-kanagawa-black: var(--kanagawa-black);
-  --color-kanagawa-red: var(--kanagawa-red);
-  --color-kanagawa-green: var(--kanagawa-green);
-  --color-kanagawa-yellow: var(--kanagawa-yellow);
-  --color-kanagawa-blue: var(--kanagawa-blue);
-  --color-kanagawa-magenta: var(--kanagawa-magenta);
-  --color-kanagawa-cyan: var(--kanagawa-cyan);
-  --color-kanagawa-white: var(--kanagawa-white);
-
-  --color-kanagawa-black-light: var(--kanagawa-black-light);
-  --color-kanagawa-red-light: var(--kanagawa-red-light);
-  --color-kanagawa-green-light: var(--kanagawa-green-light);
-  --color-kanagawa-yellow-light: var(--kanagawa-yellow-light);
-  --color-kanagawa-blue-light: var(--kanagawa-blue-light);
-  --color-kanagawa-magenta-light: var(--kanagawa-magenta-light);
-  --color-kanagawa-cyan-light: var(--kanagawa-cyan-light);
-  --color-kanagawa--white-light: var(--kanagawa--white-light);
-
-  --color-brand-bg: var(--brand-bg);
-  --color-brand-fg: var(--brand-fg);
-  --color-brand-base: var(--brand-base);
-  --color-brand-border: var(--brand-border);
-  --color-brand-secondary: var(--brand-secondary);
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-inactive: var(--brand-inactive);
-
-  --font-sans: "Noto Sans Variable", sans-serif;
-  --font-heading: "Playfair Display Variable", serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+  --font-sedgwick-ave-display: "Sedgwick Ave Display", cursive;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -156,27 +117,62 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-fuji-white: oklch(0.8755 0.0391 99.09);
+  --color-old-white: oklch(0.8031 0.0608 99.15);
+  --color-sumi-ink-0: oklch(0.2035 0.0139 285.1);
+  --color-sumi-ink-1: oklch(0.2433 0.017 285.06);
+  --color-sumi-ink-2: oklch(0.2907 0.0236 284.84);
+  --color-sumi-ink-3: oklch(0.3396 0.0279 284.82);
+  --color-sumi-ink-4: oklch(0.4558 0.0405 284.68);
+  --color-wave-blue-1: oklch(0.3143 0.0467 257.43);
+  --color-wave-blue-2: oklch(0.4125 0.0566 240.78);
+  --color-wave-aqua-1: oklch(0.6348 0.0504 175.42);
+  --color-wave-aqua-2: oklch(0.6959 0.0511 181.3);
+  --color-wave-red: oklch(0.671 0.1544 15.27);
+  --color-winter-green: oklch(0.3097 0.0222 137.18);
+  --color-winter-yellow: oklch(0.389 0.0148 79.68);
+  --color-winter-red: oklch(0.3035 0.048 5.77);
+  --color-winter-blue: oklch(0.2719 0.0295 284.27);
+  --color-autumn-green: oklch(0.6322 0.0698 136.92);
+  --color-autumn-red: oklch(0.5594 0.167 23.09);
+  --color-autumn-yellow: oklch(0.7594 0.1073 70.87);
+  --color-samurai-red: oklch(0.5976 0.2269 27.65);
+  --color-ronin-yellow: oklch(0.7827 0.1579 61.68);
+  --color-dragon-blue: oklch(0.5978 0.0428 228.33);
+  --color-fuji-gray: oklch(0.547 0.0122 100.99);
+  --color-spring-violet-1: oklch(0.6519 0.0466 298.38);
+  --color-spring-violet-2: oklch(0.74 0.048 264.82);
+  --color-spring-blue: oklch(0.7407 0.064 225.72);
+  --color-spring-green: oklch(0.7477 0.1125 128.36);
+  --color-oni-violet: oklch(0.638 0.087 301.7);
+  --color-crystal-blue: oklch(0.6937 0.0951 263.66);
+  --color-light-blue: oklch(0.836 0.0509 197.78);
+  --color-boat-yellow-1: oklch(0.607 0.0629 86.22);
+  --color-boat-yellow-2: oklch(0.729 0.078 82.02);
+  --color-carp-yellow: oklch(0.8332 0.0899 81.64);
+  --color-sakura-pink: oklch(0.6902 0.1085 359.64);
+  --color-peach-red: oklch(0.6931 0.1971 22.11);
+  --color-surimi-orange: oklch(0.7907 0.1351 51.14);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-
   body {
     @apply bg-background text-foreground;
   }
-
   html {
-    @apply font-sans;
+    @apply font-mono;
   }
-
   html::-webkit-scrollbar {
     display: none;
   }
-
-  .link {
-    text-underline-offset: 4px;
-    text-decoration: underline;
+  @layer base {
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+      cursor: pointer;
+    }
   }
 }
