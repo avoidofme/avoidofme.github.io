@@ -63,10 +63,9 @@
     <div class="flex flex-col">
       <h1 class="font-sedgwick-ave-display text-[144px] -rotate-6 tracking-tight leading-24">Deni Susanto</h1>
       <p class="bg-card p-2 font-bold text-card-foreground tracking-tight self-end">Larp it till you make it <span class="text-accent">!</span></p>
-      <div class="mt-12 flex gap-4 font-bold items-center justify-between">
-        <!--button class="flex-1 flex items-center justify-center gap-2 bg-accent text-accent-foreground p-2">Blog <BookOpenIcon size={16} stroke-width={3} /> </button-->
-        <Button class="flex-1 h-12">Blog <BookOpenIcon size={16} stroke-width={2.5} /> </Button>
-        <Button class="flex-1 h-12" variant="outline" onclick={e => handleHashLink(e, "#about")}>About <UserIcon size={16} stroke-widt={2.5} /> </Button>
+      <div class="mt-12 flex gap-4 items-center justify-between">
+        <Button class="flex-1" size="lg">Blog <BookOpenIcon stroke-width={2.5} /> </Button>
+        <Button class="flex-1" size="lg" variant="outline" onclick={e => handleHashLink(e, "#about")}>About <UserIcon stroke-widt={2.5} /> </Button>
       </div>
     </div>
   </div>
@@ -96,10 +95,10 @@
               {project.desc}
           </Card.Description>
         </Card.Header>
-        <Card.Footer class="flex flex-col gap-2 font-bold">
-            <Button class="w-full">View source <SquareArrowUpRightExitIcon size={16} stroke-width={2.5} /> </Button>
+        <Card.Footer class="flex flex-col gap-2">
+            <Button class="w-full">View source <SquareArrowUpRightExitIcon stroke-width={2.5} /> </Button>
             {#if project.preview}
-              <Button class="w-full" variant="outline">Preview <EyeIcon size={16} stroke-width={2.5} /> </Button>
+              <Button class="w-full" variant="outline">Preview <EyeIcon stroke-width={2.5} /> </Button>
             {/if}
         </Card.Footer>
       </Card.Root>
