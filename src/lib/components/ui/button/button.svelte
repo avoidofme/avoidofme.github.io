@@ -48,6 +48,7 @@
 		size = "default",
 		ref = $bindable(null),
 		href = undefined,
+    target = "_blank",
 		type = "button",
 		disabled,
 		children,
@@ -61,6 +62,7 @@
 		data-slot="button"
 		class={cn(buttonVariants({ variant, size }), className)}
 		href={disabled ? undefined : href}
+    target={target}
 		aria-disabled={disabled}
 		role={disabled ? "link" : undefined}
 		tabindex={disabled ? -1 : undefined}

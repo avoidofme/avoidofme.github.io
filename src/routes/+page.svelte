@@ -59,12 +59,12 @@
 
 <Container className="flex-1">
   <!-- Hero -->
-  <div class="min-h-[calc(100svh-3rem)] flex flex-col items-center justify-center">
+  <div class="min-h-[calc(100svh-3rem)] p-4 flex flex-col items-center justify-center">
     <div class="flex flex-col">
-      <h1 class="font-sedgwick-ave-display text-[144px] -rotate-6 tracking-tight leading-24">Deni Susanto</h1>
+      <h1 class="font-sedgwick-ave-display text-[5em] sm:text-[6em] md:text-[8em] -rotate-6 tracking-tight leading-18 md:leading-24">Deni Susanto</h1>
       <p class="bg-card p-2 font-bold text-card-foreground tracking-tight self-end">Larp it till you make it <span class="text-accent">!</span></p>
       <div class="mt-12 flex gap-4 items-center justify-between">
-        <Button class="flex-1" size="lg">Blog <BookOpenIcon stroke-width={2.5} /> </Button>
+        <Button class="flex-1" size="lg" href="/blog" target="_self">Blog <BookOpenIcon stroke-width={2.5} /> </Button>
         <Button class="flex-1" size="lg" variant="outline" onclick={e => handleHashLink(e, "#about")}>About <UserIcon stroke-widt={2.5} /> </Button>
       </div>
     </div>
@@ -78,14 +78,14 @@
   <!-- Skills -->
   <div class="p-4 pb-36 space-y-4">
     <h2 class="text-4xl font-bold tracking-tight border-b pb-2 mb-4">S<span class="text-accent">kill</span>s</h2>
-    <p>I use JavaScript/TypeScript, Python, Bash, Linux, Git, Svelte, Next (React), Postgres, Neon, Linux, Penpot, Photopea, Inkscape, Krita.</p>
+    <p>I use JavaScript/TypeScript, Python, Bash, Linux, Git, Svelte, Next (React), Postgres, Neon, Penpot, Photopea, Inkscape, Krita.</p>
   </div>
   <!-- Projects -->
   <div class="p-4 pb-36 space-y-4">
     <h2 class="text-4xl font-bold tracking-tight border-b pb-2 mb-4">Projec<span class="text-accent">ts</span></h2>
-    <div class="columns-1 md:columns-2 lg:columns-3 space-y-4">
+    <div class="w-fit mx-auto columns-1 md:columns-2 lg:columns-3 2xl:columns-4 space-y-4">
       {#each projects as project}
-      <Card.Root class="w-md">
+      <Card.Root class="w-sm sm:w-lg md:w-92 lg:w-84">
         <img src="https://placehold.co/600x400" alt="placeholder">
         <Card.Header>
           <Card.Title>
@@ -105,11 +105,13 @@
       {/each}
     </div>
   </div>
-  <!-- Socials -->
-  <div class="p-4">
+  <!-- Links -->
+  <div class="p-4 pb-36">
     <h2 class="text-4xl font-bold tracking-tight border-b pb-2 mb-4">Links</h2>
-    {#each links as link, index}
-      <p class="text-carp-yellow"><span class="text-sakura-pink">{index + 1}</span>) <span class="text-spring-green">"{link.title}"</span> -><Button variant="link" href={link.url}>{link.url}</Button></p>
-    {/each}
+    <div class="flex flex-col gap-4">
+      {#each links as link, index}
+        <p class="text-carp-yellow leading-2"><span class="text-sakura-pink">{index + 1}</span>) <span class="text-spring-green">"{link.title}"</span><br /><span class="pl-8">-><Button variant="link" href={link.url}>{link.url}</Button></span></p>
+      {/each}
+    </div>
   </div>
 </Container>
