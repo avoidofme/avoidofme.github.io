@@ -1,4 +1,5 @@
 <script>
+	import favicon from '#lib/assets/favicon.svg';
 	import Button from './ui/button/button.svelte';
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import CameraIcon from '@lucide/svelte/icons/camera';
@@ -6,7 +7,8 @@
 
 <header class="flex h-12 items-center justify-between border-b bg-card p-4 text-card-foreground">
 	<Button
-		class="h-8 w-6 bg-accent mask-[url('/logo.svg')] mask-contain mask-center mask-no-repeat"
+		style="mask-image: url({favicon})"
+		class="h-8 w-6 bg-accent mask-contain mask-center mask-no-repeat"
 		href="/"
 		target="_self"
 	></Button>
