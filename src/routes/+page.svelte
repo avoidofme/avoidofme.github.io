@@ -4,25 +4,12 @@
 	import * as Card from '#lib/components/ui/card/index.ts';
 	import { handleHashLink } from '#lib/handle-hash-link.ts';
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
-	import UserIcon from '@lucide/svelte/icons/user';
+	import UserRoundIcon from '@lucide/svelte/icons/user-round';
 	import SquareArrowUpRightExitIcon from '@lucide/svelte/icons/square-arrow-up-right-exit';
 	import EyeIcon from '@lucide/svelte/icons/eye';
 	import BanIcon from '@lucide/svelte/icons/ban';
 	import Badge from '#lib/components/ui/badge/badge.svelte';
-
-	type ProjectsType = {
-		title: string;
-		role?: string | undefined;
-		desc: string;
-		image?: string | undefined;
-		source?: string | undefined;
-		preview?: string | undefined;
-	};
-
-	type LinksType = {
-		title: string;
-		url: string;
-	};
+	import type { ProjectsType, LinksType } from '#lib/types.ts';
 
 	const projects: ProjectsType[] = [
 		{
@@ -35,7 +22,7 @@
 		{
 			title: 'AvtorID',
 			role: 'Lead Dev',
-			desc: 'A growing community, right now is collecting authors from but not limited to Indonesa.',
+			desc: 'A growing community, right now is collecting authors from but not limited to Indonesia.',
 			image: 'https://dl.backgroundsarchive.net/pub/33/33356gd0pzp0tcn.jpg',
 			source: 'https://github.com/avtorid/avtorid.github.io',
 			preview: 'https://avtorid.github.io'
@@ -47,15 +34,15 @@
 			preview: '/gallery'
 		},
 		{
-			title: 'Nemoint',
+			title: 'corin',
 			role: 'Lead Dev',
-			desc: 'A simple game, I made this for learning fullstack web development purpose.',
-			source: 'https://github.com/avoidofme/nemoint'
+			desc: 'A simple site with simple game as base, I made this for learning fullstack web development purpose.',
+			source: 'https://github.com/avoidofme/corin'
 		},
 		{
 			title: '???',
 			role: 'Founder',
-			desc: 'Classified information'
+			desc: 'Classified information.'
 		},
 		{
 			title: "Avom 'avoidofme' Valtz",
@@ -99,7 +86,7 @@
 					variant="outline"
 					onclick={(e) => handleHashLink(e, '#about')}
 				>
-					About <UserIcon stroke-widt={2.5} />
+					About <UserRoundIcon stroke-widt={2.5} />
 				</Button>
 			</div>
 		</div>
@@ -110,7 +97,7 @@
 			About <span class="text-accent">Me</span>
 		</h2>
 		<p class="">
-			<span class="float-left mr-2 text-5xl">I</span>am <strong>Deni Susanto</strong><br />do
+			<span class="float-left mr-2 text-5xl">I</span>am <strong>Deni Susanto</strong>.<br />do
 			design, develop and operate.
 		</p>
 		<p class="text-xs text-muted-foreground">fun fact, i hate typescript.</p>
@@ -134,8 +121,16 @@
 			class="mx-auto w-fit columns-1 space-y-4 sm:columns-2 md:columns-2 lg:columns-3 2xl:columns-4"
 		>
 			{#each projects as project}
-				<Card.Root class="w-xs">
-					<img src={`${project.image ?? 'https://placehold.co/600x400'}`} alt="placeholder" />
+				<Card.Root class="w-full pt-0 sm:w-sm lg:w-xs">
+					{#if project.image}
+						<img class="aspect-video object-cover" src={project.image} alt="placeholder" />
+					{:else}
+						<div
+							class="grid aspect-video w-full place-content-center bg-card-foreground text-2xl font-bold text-card"
+						>
+							No Image
+						</div>
+					{/if}
 					<Card.Header>
 						{#if project.role}
 							<Card.Action>

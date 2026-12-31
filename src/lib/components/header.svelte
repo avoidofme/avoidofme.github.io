@@ -3,6 +3,25 @@
 	import Button from './ui/button/button.svelte';
 	import BookOpenIcon from '@lucide/svelte/icons/book-open';
 	import CameraIcon from '@lucide/svelte/icons/camera';
+	import BookUserIcon from '@lucide/svelte/icons/book-user';
+
+	const navItems = [
+		{
+			name: 'Blog',
+			url: '/blog',
+			icon: BookOpenIcon
+		},
+		{
+			name: 'Gallery',
+			url: '/gallery',
+			icon: CameraIcon
+		},
+		{
+			name: 'Guestbook',
+			url: '/guestbook',
+			icon: BookUserIcon
+		}
+	];
 </script>
 
 <header class="flex h-12 items-center justify-between border-b bg-card p-4 text-card-foreground">
@@ -13,11 +32,8 @@
 		target="_self"
 	></Button>
 	<div class="flex">
-		<Button variant="ghost" href="/blog" target="_self">
-			Blog <BookOpenIcon stroke-width={2.5} />
-		</Button>
-		<Button variant="ghost" href="/gallery" target="_self">
-			Gallery <CameraIcon stroke-width={2.5} />
-		</Button>
+		{#each navItems as item}
+			<Button variant="ghost" href={item.url} target="_self">{item.name} <item.icon /></Button>
+		{/each}
 	</div>
 </header>

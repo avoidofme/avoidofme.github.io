@@ -40,47 +40,45 @@
 			course don't spam because your entry have not showed up yet!
 		</p>
 	</header>
-	<main>
-		<Card.Root>
-			<Card.Header>
-				<form onsubmit={handleSubmit}>
-					<Field.Group>
-						<Field.Field>
-							<Field.Label for="entry-name">Name on entry</Field.Label>
-							<Input id="entry-name" bind:value={entryName} placeholder="Your name here" required />
-						</Field.Field>
-						<Field.Field>
-							<Field.Label for="entry-message">Your message</Field.Label>
-							<Input
-								id="entry-message"
-								bind:value={entryMessage}
-								placeholder="Never give up dude!"
-								required
-							/>
-						</Field.Field>
-						<Field.Field orientation="horizontal">
-							<Button type="submit">Submit</Button>
-							<Button variant="outline" type="button">Cancel</Button>
-						</Field.Field>
-					</Field.Group>
-					<p class="mt-2">{status}</p>
-				</form>
-			</Card.Header>
-		</Card.Root>
-		{#if data.entries.length === 0}
-			<p>no entry</p>
-		{:else}
-			{#each data.entries as entry}
-				<Card.Root>
-					<Card.Header>
-						<Card.Title class="text-accent">{entry.name}</Card.Title>
-						<Card.Description>{new Date(entry.created_at).toLocaleString()}</Card.Description>
-					</Card.Header>
-					<Card.Content>
-						{entry.message}
-					</Card.Content>
-				</Card.Root>
-			{/each}
-		{/if}
-	</main>
+	<Card.Root>
+		<Card.Header>
+			<form onsubmit={handleSubmit}>
+				<Field.Group>
+					<Field.Field>
+						<Field.Label for="entry-name">Name on entry</Field.Label>
+						<Input id="entry-name" bind:value={entryName} placeholder="Your name here" required />
+					</Field.Field>
+					<Field.Field>
+						<Field.Label for="entry-message">Your message</Field.Label>
+						<Input
+							id="entry-message"
+							bind:value={entryMessage}
+							placeholder="Never give up dude!"
+							required
+						/>
+					</Field.Field>
+					<Field.Field orientation="horizontal">
+						<Button type="submit">Submit</Button>
+						<Button variant="outline" type="button">Cancel</Button>
+					</Field.Field>
+				</Field.Group>
+				<p class="mt-2">{status}</p>
+			</form>
+		</Card.Header>
+	</Card.Root>
+	{#if data.entries.length === 0}
+		<p>no entry</p>
+	{:else}
+		{#each data.entries as entry}
+			<Card.Root>
+				<Card.Header>
+					<Card.Title class="text-accent">{entry.name}</Card.Title>
+					<Card.Description>{new Date(entry.created_at).toLocaleString()}</Card.Description>
+				</Card.Header>
+				<Card.Content>
+					{entry.message}
+				</Card.Content>
+			</Card.Root>
+		{/each}
+	{/if}
 </Container>
